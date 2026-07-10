@@ -24,4 +24,4 @@ if [ -z "$login" ] || [ -z "$password" ] || [ -z "$server" ]; then
 fi
 
 # Run the openconnect command with the login and password
-echo "$password" | sudo -S openconnect --protocol=anyconnect "$server" --user="$login" --authgroup="Route all traffic from VPN" --http-auth=Basic
+echo "$password" | sudo -S openconnect --protocol=anyconnect "$server" --user="$login" --authgroup=team --http-auth=Basic
