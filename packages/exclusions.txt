@@ -1,0 +1,30 @@
+# Replaced by the Rofi package from extra.
+rofi-lbonn-wayland-git
+
+# Tools installed with the old Quickshell configuration.
+entr
+ttf-material-symbols-variable-git
+
+# The Waybar VPN uses openconnect and iproute2 directly.
+net-tools
+sshpass
+networkmanager-openconnect
+networkmanager-vpn-plugin-openconnect
+libnm
+libnma
+libnma-common
+
+# Old runtimes with no installed consumers.
+electron37
+python-lockfile
+python-pkg_resources
+
+# Debug symbols from previous AUR builds.
+lib32-flex-debug
+lib32-libtirpc-debug
+lib32-pam-debug
+litehtml0.9-debug
+openssl-1.1-debug
+rar-debug
+rclone-ui-bin-debug
+yay-debug

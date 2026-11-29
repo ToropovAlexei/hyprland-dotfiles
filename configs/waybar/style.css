@@ -24,11 +24,6 @@ window#waybar {
   padding: 0 8px;
 }
 
-#window {
-  color: transparent;
-  background: transparent;
-}
-
 #workspaces {
   font-size: 4px;
   background: #161320;

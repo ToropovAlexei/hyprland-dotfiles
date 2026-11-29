@@ -2,6 +2,8 @@
 # Commands used by the copied configs.
 brightnessctl	repo
 pavucontrol	repo
+rofi	repo
+openconnect	repo
 # Runtime dependencies for virt-manager and the existing melos CLI.
 qemu-desktop	repo
 dart	repo

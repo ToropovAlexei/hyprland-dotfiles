@@ -20,7 +20,9 @@
 
 Установщик обновляет систему через `pacman -Syu`, ставит пакеты доступных версий и отмечает явно установленные приложения как явные. Версии исходной машины сохранены для сверки. `yay` собирается во временном каталоге при первом обращении к AUR. Pacman и yay показывают свои запросы подтверждения. [Документация pacman](https://man.archlinux.org/man/pacman.8.en)
 
-Старый `rofi-lbonn-wayland-git` заменяется на официальный `rofi`, если форк отсутствует на машине и в архивах. В списке дополнительных пакетов есть `pavucontrol` для Waybar, `brightnessctl` для клавиш яркости, `qemu-desktop` для virt-manager и `dart` для melos. LiveKit, установленный вручную в `/usr/local/bin`, на новой машине берётся из пакета `livekit-bin`. [Поддержка Wayland в Rofi](https://github.com/davatorium/rofi/releases/tag/2.0.0) · [Дополнительные пакеты](packages/additions.tsv)
+При восстановлении ставится официальный `rofi` из Arch. В списке дополнительных пакетов есть `pavucontrol` для Waybar, `brightnessctl` для клавиш яркости, `qemu-desktop` для virt-manager и `dart` для melos. LiveKit, установленный вручную в `/usr/local/bin`, на новой машине берётся из пакета `livekit-bin`. [Поддержка Wayland в Rofi](https://github.com/davatorium/rofi/releases/tag/2.0.0) · [Дополнительные пакеты](packages/additions.tsv)
+
+Установщик пропускает пакеты старого Quickshell, прежние утилиты VPN, осиротевшие зависимости и отладочные сборки по списку, который действует и после обновления снимка. [Исключения из восстановления](packages/exclusions.txt)
 
 ## Конфиги и обновление снимка
 
@@ -34,13 +36,15 @@ bash scripts/copy-configs.sh
 python scripts/snapshot-packages.py
 ```
 
-`copy-actual-configs.sh` забирает с машины только файлы, для которых в `configs/` или `zsh/` уже есть соответствующий файл. Проверь `git diff` после захвата, особенно если приложения добавили локальные пути или токены. Списки расширений VS Code и CLI находятся в `vscode/extensions.txt` и `packages/`. Для Dunst используются настройки из пакета, а `dunst/dunstrc` хранится как старый пример. Quickshell и Wofi остались в репозитории как прежние настройки.
+`copy-actual-configs.sh` забирает с машины только файлы, для которых в `configs/` или `zsh/` уже есть соответствующий файл. Проверь `git diff` после захвата, особенно если приложения добавили локальные пути или токены. Списки расширений VS Code и CLI находятся в `vscode/extensions.txt` и `packages/`. Dunst использует настройки из пакета.
 
-Для демонстрации экрана Hyprland передаёт Wayland-окружение в D-Bus и использует PipeWire и порталы Hyprland и GTK. `bash screen-sharing-fix.sh` вручную перезапускает порталы текущей сессии. Клик по VPN в Waybar открывает Kitty для запроса `sudo`, а OpenConnect читает настройки из `$HOME/work/credentials`. [Документация Hyprland о порталах](https://wiki.hypr.land/0.57.0/hypr-ecosystem/user/xdg-desktop-portal-hyprland/)
+Для демонстрации экрана Hyprland передаёт Wayland-окружение в D-Bus, который запускает порталы. [Документация Hyprland о порталах](https://wiki.hypr.land/0.57.0/hypr-ecosystem/user/xdg-desktop-portal-hyprland/)
+
+Клик по VPN в Waybar открывает Kitty для запроса `sudo`. Скрипт читает `login`, `password` и `server` из `$HOME/work/credentials` и управляет подключением OpenConnect с интерфейсом `nvktun0`.
 
 ## Что взять из личного бэкапа
 
-- Архивы 10 локальных зависимостей, если нужны точные версии. Список получается командой `awk -F '\t' '$3 == "local" && $4 == "dependency" {print $1, $2}' packages/installed.tsv`. Проверь `/var/cache/pacman/pkg/` и `~/.cache/yay/`. Часть списка составляет отладочная символика старых сборок.
+- Архивы собственных пакетов, которые нужно восстановить через `--local-packages`. Исходные архивы могут лежать в `/var/cache/pacman/pkg/` и `~/.cache/yay/`.
 - SSH и GPG, KWallet, VPN, профили Wi‑Fi, браузеров и rclone, настройки OBS, пользовательские desktop-файлы, локальные проекты и привязанные к ним пакеты pnpm. Такие файлы лучше держать в зашифрованном бэкапе отдельно от Git.
 - Диски, сети и определения VM libvirt, Docker volumes и специфичные настройки Docker, игровые данные PortProton и PrismLauncher. На исходной машине один `~/PortProton` занимает около 150 ГиБ.
 - Для загрузки и сети используй настройки целевой Arch. На исходном ПК сеть поднимают iwd и systemd-networkd, DNS обслуживает systemd-resolved. Подменять готовые `mkinitcpio.conf`, параметры Wi‑Fi или конфиг загрузчика файлами другого хоста рискованно.

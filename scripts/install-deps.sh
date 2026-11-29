@@ -44,7 +44,7 @@ if ! "$dry_run"; then
     sudo pacman -Syu --needed -- base-devel git rsync
 fi
 
-declare -A available=() installed=() wanted=() archive_by_name=()
+declare -A available=() installed=() wanted=() archive_by_name=() excluded=()
 repo_packages=()
 aur_packages=()
 local_names=()
@@ -55,9 +55,15 @@ repo_listing=$(pacman -Slq)
 while read -r name; do [[ -z $name ]] || available["$name"]=1; done <<< "$repo_listing"
 installed_listing=$(pacman -Qq)
 while read -r name; do [[ -z $name ]] || installed["$name"]=1; done <<< "$installed_listing"
+while read -r name; do
+    [[ -z $name || $name == \#* ]] || excluded["$name"]=1
+done < "$repo/packages/exclusions.txt"
 
 queue_package() {
     local name=$1 version=$2 source=$3 reason=$4
+    if [[ ${excluded[$name]:-} ]]; then
+        return 0
+    fi
     local archive=${archives["$name $version"]:-}
 
     case $name in
@@ -65,12 +71,6 @@ queue_package() {
             if ! "$same_hardware"; then
                 skipped_hardware+=("$name")
                 return
-            fi
-            ;;
-        rofi-lbonn-wayland-git)
-            if [[ ! ${installed[$name]:-} && ! ${available[$name]:-} && ! $archive ]]; then
-                printf 'Замена: %s → rofi\n' "$name"
-                name=rofi
             fi
             ;;
     esac
