@@ -1,55 +1,74 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Check if the script is being run as root
-if [ "$(id -u)" -eq 0 ]; then
-    echo "Please do not run this script as root."
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+config_home=${XDG_CONFIG_HOME:-$HOME/.config}
+state_home=${XDG_STATE_HOME:-$HOME/.local/state}
+dry_run=false
+capture=false
+for arg in "$@"; do
+    case $arg in
+        --dry-run) dry_run=true ;;
+        --capture) capture=true ;;
+        *) printf 'Неизвестный аргумент: %s\n' "$arg" >&2; exit 1 ;;
+    esac
+done
+
+if ((EUID == 0)); then
+    echo 'Запусти копирование от своего пользователя.' >&2
     exit 1
 fi
 
-# Get the current user
-current_user=$USER
+backup_dir=
+trap 'if [[ -n $backup_dir ]] && ! rmdir -- "$backup_dir" 2>/dev/null; then
+    printf "Резервная копия изменённых файлов: %s\n" "$backup_dir"
+fi' EXIT
+options=(-r --checksum --mkpath --itemize-changes)
 
-echo "Copying screen-sharing-fix.sh file..."
-mkdir -p ~/scripts && cp ./screen-sharing-fix.sh ~/scripts/ || {
-    echo "Failed to copy screen-sharing-fix.sh file."
-    exit 1
+sync_tree() {
+    local source=$1 destination=$2
+    shift 2
+    if "$capture"; then
+        printf '%s\0' "${files[@]}" |
+            rsync "${options[@]}" "$@" --from0 --files-from=- -- "$source/" "$destination/"
+    else
+        rsync "${options[@]}" "$@" -- "$source/" "$destination/"
+    fi
 }
 
-# Путь к источнику и месту назначения
-SOURCE="./configs"
-DESTINATION="$HOME/.config"
+copy_tree() {
+    local managed=$1 live=$2 group=$3
+    local source=$managed destination=$live
+    local file changes
+    local -a files=()
 
-# Проверяем, существует ли источник
-if [ ! -d "$SOURCE" ]; then
-    echo "Директория $SOURCE не найдена."
-    exit 1
-fi
+    if "$capture"; then
+        [[ -d $live ]] || return 0
+        source=$(cd -- "$live" && pwd -P)
+        destination=$managed
+        while IFS= read -r -d '' file; do
+            if [[ -f $source/$file && $(realpath -- "$source/$file") == "$source/$file" ]]; then
+                files+=("$file")
+            fi
+        done < <(cd -- "$managed" && find . -type f -printf '%P\0')
+        ((${#files[@]})) || return 0
+    fi
 
-# Копируем файлы и папки, сохраняем структуру
-rsync -av --progress "$SOURCE/" "$DESTINATION/"
+    changes=$(sync_tree "$source" "$destination" --dry-run)
+    [[ -n $changes ]] || return 0
+    printf '%s\n' "$destination"
+    if "$dry_run"; then
+        printf '%s\n' "$changes"
+        return
+    fi
 
-echo "Copying zshrc file..."
-cp ./zsh/.zshrc ~/.zshrc || {
-    echo "Failed to copy zshrc file."
-    exit 1
+    if [[ -z $backup_dir ]]; then
+        local backup_root=$state_home/hyprland-dotfiles/backups
+        mkdir -p -- "$backup_root"
+        backup_dir=$(mktemp -d -- "$backup_root/$(date +%Y%m%d-%H%M%S).XXXXXX")
+    fi
+    sync_tree "$source" "$destination" --delay-updates --backup --backup-dir="$backup_dir/$group"
 }
 
-echo "Copying p10k.zsh file..."
-cp ./zsh/.p10k.zsh ~/.p10k.zsh || {
-    echo "Failed to copy p10k.zsh file."
-    exit 1
-}
-
-echo "Copying zprofile file..."
-cp ./zsh/.zprofile ~/.zprofile || {
-    echo "Failed to copy zprofile file."
-    exit 1
-}
-
-# echo "Copying override.conf file..."
-# sudo mkdir -p /etc/systemd/system/getty@tty1.service.d && cp ./override.conf /etc/systemd/system/getty@tty1.service.d/override.conf || {
-#     echo "Failed to copy override.conf file."
-#     exit 1
-# }
-
-echo "Config files copied successfully."
+copy_tree "$repo/configs" "$config_home" config
+copy_tree "$repo/zsh" "$HOME" home

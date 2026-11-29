@@ -1,0 +1,12 @@
+# binary	package	version	build tags (optional)
+dlv	github.com/go-delve/delve/cmd/dlv	v1.27.1
+gofumpt	mvdan.cc/gofumpt	v0.9.1
+goimports	golang.org/x/tools/cmd/goimports	v0.37.0
+golangci-lint	github.com/golangci/golangci-lint/cmd/golangci-lint	v1.64.8
+gopls	golang.org/x/tools/gopls	v0.23.0
+gotestsum	gotest.tools/gotestsum	v1.13.0
+logchef-mcp	github.com/mr-karan/logchef-mcp/cmd/logchef-mcp	v0.3.0
+migrate	github.com/golang-migrate/migrate/v4/cmd/migrate	v4.19.0	postgres
+mockery	github.com/vektra/mockery/v2	v2.53.5
+staticcheck	honnef.co/go/tools/cmd/staticcheck	v0.6.1
+swag	github.com/swaggo/swag/cmd/swag	v1.16.6

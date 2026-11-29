@@ -1,2 +1,5 @@
-#!/bin/bash
-cp /home/user/.config/hypr/hyprland.conf .
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+exec bash "$repo/scripts/copy-configs.sh" --capture "$@"

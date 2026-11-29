@@ -1,0 +1,21 @@
+# crate	version	git-url (optional; version is then a revision)
+cargo-duplicated	0.2.0
+cargo-llvm-cov	0.7.1
+cargo-nextest	0.9.117
+cargo-outdated	0.17.0
+cargo-pgo	0.3.0
+cargo-release	0.25.22
+cargo-show-asm	0.2.62
+cargo-tarpaulin	0.32.8
+cargo-watch	8.5.3
+create-tauri-app	4.6.2
+jscpd	5.0.12
+puffin_viewer	0.22.0
+ronfmt	0.1.0
+rustlings	6.4.0
+samply	0.13.1
+sqlx-cli	0.9.0
+tauri-cli	2.8.4
+tokio-console	0.1.13
+trunk	0.21.14
+wgsl-analyzer	3ffac1d246745dca8ce55748daaf8098215dbacf	https://github.com/wgsl-analyzer/wgsl-analyzer.git

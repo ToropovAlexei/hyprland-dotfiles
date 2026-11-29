@@ -1,0 +1,189 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "auto_install_extensions": {
+    "assembly": true,
+    "cargo-tom": true,
+    "catppuccin": true,
+    "catppuccin-icons": true,
+    "colored-zed-icons-theme": true,
+    "csv": true,
+    "docker-compose": true,
+    "dockerfile": true,
+    "git-firefly": true,
+    "github-theme": true,
+    "glsl": true,
+    "html": true,
+    "java": true,
+    "lua": true,
+    "macos-classic": true,
+    "material-dark": true,
+    "material-icon-theme": true,
+    "mcp-server-context7": true,
+    "mcp-server-github": true,
+    "neocmake": true,
+    "npm-package-json-checker": true,
+    "nvim-nightfox": true,
+    "one-dark-pro": true,
+    "postgres-context-server": true,
+    "ron": true,
+    "scss": true,
+    "slint": true,
+    "snazzy": true,
+    "sql": true,
+    "svelte": true,
+    "the-dark-side": true,
+    "tokyo-night": true,
+    "toml": true,
+    "vscode-dark-modern": true,
+    "vscode-icons": true,
+    "vue": true,
+    "wgsl-wesl": true
+  },
+  "show_edit_predictions": false,
+  "diff_view_style": "split",
+  "proxy": "",
+  "git": {
+    "inline_blame": {
+      "padding": 7,
+    },
+  },
+  "inlay_hints": {
+    "show_other_hints": false,
+    "show_parameter_hints": false,
+    "show_value_hints": true,
+    "show_type_hints": false,
+    "enabled": true,
+  },
+  "cli_default_open_behavior": "existing_window",
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "git_panel": {
+    "dock": "left",
+  },
+  "agent_servers": {
+    "kilo": {
+      "type": "registry"
+    },
+    "opencode": {
+      "default_config_options": {
+        "model": "opencode/big-pickle"
+      },
+      "type": "registry"
+    },
+    "qwen-code": {
+      "type": "registry",
+    },
+    "codex-acp": {
+      "favorite_config_option_values": {
+        "mode": [
+          "agent"
+        ]
+      },
+      "default_config_options": {
+        "fast-mode": false,
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "max",
+        "mode": "agent-full-access"
+      },
+      "type": "registry",
+    },
+  },
+  "edit_predictions": {
+    "ollama": {
+      "prompt_format": "qwen",
+      "model": "qwen3.5:9b",
+      "api_url": "http://localhost:11434",
+      "max_output_tokens": 512,
+    },
+    "provider": "ollama",
+  },
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+        "javascript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+      },
+      "enable_lsp_tasks": true,
+    },
+  },
+  "vim_mode": false,
+  "icon_theme": {
+    "mode": "light",
+    "light": "VSCode Icons for Zed (Dark Official Icons)",
+    "dark": "Colored Zed Icons Theme Light",
+  },
+  "agent": {
+    "dock": "right",
+    "tool_permissions": {
+      "default": "allow",
+    },
+    "default_model": {
+      "provider": "zed.dev",
+      "model": "claude-sonnet-4",
+    },
+  },
+  "format_on_save": "on",
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000,
+    },
+  },
+  "ui_font_size": 15.0,
+  "buffer_font_size": 15.0,
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "VSCode Dark Modern",
+  },
+  "terminal": {
+    "font_size": 13,
+  },
+  "project_panel": {
+    "dock": "left",
+    "entry_spacing": "standard",
+    "indent_size": 8,
+  },
+  "languages": {
+    "JavaScript": {
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+    },
+    "TypeScript": {
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+    },
+    "TSX": {
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+    },
+    "JSX": {
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+    },
+  },
+  "context_servers": {
+  },
+}

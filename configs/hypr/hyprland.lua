@@ -28,7 +28,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal = "kitty"
 local fileManager = "dolphin"
-local menu = "bash ~/.config/rofi/launcher.sh"
+local menu = [[bash "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launcher.sh"]]
 
 -------------------
 ---- AUTOSTART ----
@@ -40,10 +40,10 @@ local menu = "bash ~/.config/rofi/launcher.sh"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
-    hl.exec_cmd("waybar & dunst & hyprpaper")
-    hl.exec_cmd("bash \"~/scripts/screen-sharing-fix.sh\"")
-    hl.exec_cmd("dbus-update-activation-environment --systemd --all")
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("dunst")
     hl.exec_cmd("/usr/bin/kwalletd6")
     hl.exec_cmd("/usr/bin/ksecretd")
     hl.exec_cmd(
@@ -64,10 +64,6 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("XDG_SESSION_TYPE", "wayland")
-hl.env("GBM_BACKEND", "nvidia-drm")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("XDG_MENU_PREFIX", "arch-")
 hl.env("QT_SCALE_FACTOR", "1.0")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")

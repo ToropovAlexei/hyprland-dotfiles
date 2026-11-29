@@ -1,0 +1,3 @@
+# Outside pacman's npm packages, installed into ~/.local on the target machine.
+yalc@1.0.0-pre.53
+yarn@1.22.22

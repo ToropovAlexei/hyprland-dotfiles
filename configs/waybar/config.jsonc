@@ -29,14 +29,14 @@
     "format": "{}",
     "interval": 5,
     "return-type": "json",
-    "exec": "bash ~/.config/waybar/scripts/vpn.sh",
-    "on-click": "bash ~/.config/waybar/scripts/connect.sh"
+    "exec": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/vpn.sh\"",
+    "on-click": "kitty --hold bash -c 'sudo -v && exec bash \"$1\"' _ \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/connect.sh\""
   },
   "custom/weather": {
     "tooltip": true,
     "format": "{}",
     "interval": 600,
-    "exec": "python ~/.config/waybar/scripts/weather.py",
+    "exec": "python \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/weather.py\"",
     "return-type": "json"
   },
   "hyprland/workspaces": {
@@ -72,7 +72,8 @@
   },
   "custom/gpu": {
     "format": "{}% \ue266 ",
-    "exec": "bash ~/.config/waybar/scripts/gpu.sh",
+    "exec": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/gpu.sh\"",
+    "hide-empty-text": true,
     "interval": 5
   },
   "backlight": {

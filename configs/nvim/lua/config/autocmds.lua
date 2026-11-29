@@ -1,0 +1,10 @@
+-- vim.api.nvim_create_autocmd({ "FileType" }, {
+-- 	pattern = { "wgsl" },
+-- 	callback = function()
+-- 		vim.lsp.start({
+-- 			name = "wgsl-analyzer",
+-- 			cmd = { "wgsl-analyzer" },
+-- 			root_dir = vim.fn.getcwd(),
+-- 		})
+-- 	end,
+-- })

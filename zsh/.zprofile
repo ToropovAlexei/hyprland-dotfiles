@@ -1,3 +1,3 @@
-if [ "$(tty)" = "/dev/tty1" ];then
+if [[ -z ${WAYLAND_DISPLAY:-} && $(tty) == /dev/tty1 ]] && command -v start-hyprland >/dev/null; then
   exec start-hyprland
 fi

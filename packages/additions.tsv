@@ -1,0 +1,9 @@
+# package	source
+# Commands used by the copied configs.
+brightnessctl	repo
+pavucontrol	repo
+# Runtime dependencies for virt-manager and the existing melos CLI.
+qemu-desktop	repo
+dart	repo
+# Replacement for /usr/local/bin/livekit-server.
+livekit-bin	aur

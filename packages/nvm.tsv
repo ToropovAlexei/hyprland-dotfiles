@@ -1,0 +1,8 @@
+# node	versioned global npm packages
+v20.18.1	corepack@0.29.4 npm@10.8.2
+v22.16.0	corepack@0.32.0 ndb@1.1.5 npm@10.9.2 yarn@1.22.22
+v23.1.0	concurrently@9.1.2 corepack@0.29.4 eslint@9.17.0 npm@10.9.0 serve@14.2.4 yalc@1.0.0-pre.53 yarn@1.22.22
+v24.2.0	corepack@0.33.0 npm@11.3.0 yarn@1.22.22
+v24.3.0	corepack@0.33.0 npm@11.4.2 yarn@1.22.22
+v24.4.1	corepack@0.33.0 npm@11.4.2 yarn@1.22.22
+v25.2.1	@google/gemini-cli@0.22.4 npm@11.6.2
