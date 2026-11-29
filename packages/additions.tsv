@@ -4,6 +4,11 @@ brightnessctl	repo
 pavucontrol	repo
 rofi	repo
 openconnect	repo
+# Font families used by the managed configs.
+inter-font	repo
+ttf-jetbrains-mono-nerd	repo
+noto-fonts	repo
+noto-fonts-emoji	repo
 # Runtime dependencies for virt-manager and the existing melos CLI.
 qemu-desktop	repo
 dart	repo

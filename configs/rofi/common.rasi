@@ -5,5 +5,5 @@
     selected:       #61AFEFFF;
     active:         #98C379FF;
     urgent:         #E06C75FF;
-    font: "JetBrains Mono Nerd Font 10";
+    font: "Inter, JetBrainsMono Nerd Font Propo 10";
 }

@@ -1,7 +1,7 @@
 * {
   border: none;
   border-radius: 10px;
-  font-family: "JetbrainsMono Nerd Font";
+  font-family: Inter, "JetBrainsMono Nerd Font Propo", sans-serif;
   font-size: 14px;
   min-height: 10px;
   transition: 0.5s;

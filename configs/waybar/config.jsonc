@@ -58,7 +58,7 @@
     "format": "{usage}%  "
   },
   "custom/gpu": {
-    "format": "{}% \ue266 ",
+    "format": "{}% <span font_family='JetBrainsMono Nerd Font Propo'>\ue266</span> ",
     "exec": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/gpu.sh\"",
     "hide-empty-text": true,
     "interval": 5
