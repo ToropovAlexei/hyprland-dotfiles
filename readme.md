@@ -24,6 +24,8 @@
 
 Восстановление ставит `strata-bin` из AUR. Strata открывает папки и корзину по умолчанию и запускается по `Super+E`. [Ассоциации приложений](configs/mimeapps.list)
 
+Пакет `ashell-bin` из AUR устанавливает панель ashell. Hyprland запускает её при входе. [Настройки панели](configs/ashell/config.toml)
+
 Установщик пропускает пакеты старого Quickshell, прежние утилиты VPN, осиротевшие зависимости и отладочные сборки по списку, который действует и после обновления снимка. [Исключения из восстановления](packages/exclusions.txt)
 
 ## Конфиги и обновление снимка
@@ -44,7 +46,7 @@ python scripts/snapshot-packages.py
 
 Для демонстрации экрана Hyprland передаёт Wayland-окружение в D-Bus, который запускает порталы. [Документация Hyprland о порталах](https://wiki.hypr.land/0.57.0/hypr-ecosystem/user/xdg-desktop-portal-hyprland/)
 
-Клик по VPN в Waybar открывает Kitty для запроса `sudo`. Скрипт читает `login`, `password` и `server` из `$HOME/work/credentials` и управляет подключением OpenConnect с интерфейсом `nvktun0`.
+Кнопка VPN в ashell управляет туннелем OpenConnect `nvktun0`. При первом подключении она сохраняет адрес, логин и пароль в KWallet. Правый клик открывает меню правки профиля. Для запуска туннеля из панели нужен доступ к `/usr/bin/openconnect` через `sudo -n`.
 
 ## Что взять из личного бэкапа
 

@@ -4,6 +4,10 @@ brightnessctl	repo
 pavucontrol	repo
 rofi	repo
 openconnect	repo
+libsecret	repo
+zenity	repo
+# Status bar.
+ashell-bin	aur
 # Font families used by the managed configs.
 inter-font	repo
 ttf-jetbrains-mono-nerd	repo
