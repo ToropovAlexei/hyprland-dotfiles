@@ -1,9 +1,12 @@
 * {
-    background:     #1E2127FF;
-    background-alt: #282B31FF;
-    foreground:     #FFFFFFFF;
-    selected:       #61AFEFFF;
-    active:         #98C379FF;
-    urgent:         #E06C75FF;
+    background:           #16161E;
+    background-alt:       #1F2335;
+    foreground:           #C0CAF5;
+    foreground-muted:     #9AA5CE;
+    frame:                #3B4261;
+    selected:             #7AA2F7;
+    selection-background: #33406A;
+    active:               #9ECE6A;
+    urgent:               #F7768E;
     font: "Inter, JetBrainsMono Nerd Font Propo 10";
 }
