@@ -1,0 +1,49 @@
+@import url("file:///etc/wlogout/style.css");
+
+@define-color night_background #16161e;
+@define-color night_surface #1f2335;
+@define-color night_selection #33406a;
+@define-color night_border #3b4261;
+@define-color night_text #c0caf5;
+@define-color night_accent #7aa2f7;
+@define-color night_danger #f7768e;
+
+window {
+    background-color: alpha(@night_background, 0.92);
+}
+
+grid {
+    margin: 48px;
+}
+
+button {
+    margin: 8px;
+    padding: 16px;
+    border: 1px solid @night_border;
+    border-radius: 12px;
+    background-color: @night_surface;
+    background-position: center 28%;
+    background-size: 42px;
+    color: @night_text;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+button:focus,
+button:hover,
+button:active {
+    background-color: @night_selection;
+    border-color: @night_accent;
+}
+
+button:active {
+    background-color: shade(@night_selection, 1.12);
+}
+
+#shutdown:focus,
+#shutdown:hover,
+#shutdown:active {
+    border-color: @night_danger;
+}
