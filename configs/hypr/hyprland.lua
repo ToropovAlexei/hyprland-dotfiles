@@ -328,7 +328,7 @@ hl.bind(
     hl.dsp.exec_cmd("grimblast --freeze save area - | swappy -f -"),
     { locked = true }
 )
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -zm region"), { locked = true })
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("grimblast --notify --freeze copysave area"), { locked = true })
 hl.bind(mainMod .. "+ Z", hl.dsp.exec_cmd("wlogout"), { locked = true })
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 
@@ -349,6 +349,12 @@ local suppressMaximizeRule = hl.window_rule({
     suppress_event = "maximize",
 })
 -- suppressMaximizeRule:set_enabled(false)
+
+hl.window_rule({
+    name = "float-imv",
+    match = { class = "^imv$" },
+    float = true,
+})
 
 hl.window_rule({
     -- Fix some dragging issues with XWayland
