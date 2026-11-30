@@ -1,0 +1,98 @@
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "tokyo-night"
+
+[wallpaper]
+enabled = false
+
+[bar.default]
+position = "top"
+margin_edge = 8
+margin_ends = 8
+thickness = 34
+padding = 0
+widget_spacing = 6
+background_opacity = 0.0
+compositor_blur = false
+concave_edge_corners = false
+shadow = false
+font_family = "Inter"
+font_weight = 600
+capsule = true
+capsule_radius = 9.0
+capsule_thickness = 0.94
+capsule_padding = 9.0
+capsule_fill = "surface_container"
+capsule_border = "outline_variant"
+start = ["workspaces", "cpu", "ram", "group:network"]
+center = ["clock"]
+end = ["tray", "output_volume", "keyboard_layout", "control-center"]
+
+[bar.default.dead_zone]
+click_through = true
+
+[[bar.default.capsule_group]]
+id = "network"
+members = ["network_rx", "network_tx"]
+fill = "surface_container"
+border = "outline_variant"
+foreground = "tertiary"
+padding = 9.0
+radius = 9.0
+widget_spacing = 10
+
+[widget.workspaces]
+show_labels = true
+label_source = "id"
+
+[widget.cpu]
+visualization = "none"
+custom_label = "CPU"
+show_glyph = false
+label_min_width = 27.0
+color = "primary"
+
+[widget.ram]
+visualization = "none"
+custom_label = "RAM"
+show_glyph = false
+label_min_width = 56.0
+color = "secondary"
+
+[widget.network_rx]
+visualization = "none"
+glyph = "arrow-down"
+label_min_width = 57.0
+
+[widget.network_tx]
+visualization = "none"
+glyph = "arrow-up"
+label_min_width = 57.0
+
+[widget.clock]
+format = "{:%H:%M  ·  %d.%m}"
+tooltip_format = "{:%A, %d.%m.%Y}"
+show_glyph = false
+capsule_fill = "primary_container"
+capsule_foreground = "primary"
+
+[widget.keyboard_layout]
+show_glyph = false
+display = "short"
+capsule_fill = "primary_container"
+capsule_foreground = "primary"
+
+[widget.control-center]
+glyph = "adjustments-horizontal"
+
+[shell.keyboard_layout.custom_labels]
+"English (US)" = "EN"
+"Russian" = "RU"
+
+[shell.panel]
+control_center_placement = "floating"
+
+[osd.kinds]
+keyboard_layout = false
+media = false

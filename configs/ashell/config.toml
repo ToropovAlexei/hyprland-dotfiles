@@ -1,0 +1,32 @@
+[modules]
+left = ["SystemInfo", "nvk-vpn"]
+center = ["Workspaces"]
+right = [["weather", "Tempo", "Privacy", "KeyboardLayout", "Settings"]]
+
+[system_info]
+indicators = ["Cpu", "Memory", "DownloadSpeed", "UploadSpeed"]
+
+[system_info.memory]
+format = "Amount"
+
+[appearance.modules.system_info]
+spacing = 10.0
+
+[keyboard_layout]
+labels = { "English (US)" = "EN", "Russian" = "RU" }
+
+[settings]
+audio_indicator_format = "IconAndPercentage"
+
+[[CustomModule]]
+name = "weather"
+type = "Text"
+listen_cmd = 'exec python3 "${XDG_CONFIG_HOME:-$HOME/.config}/ashell/scripts/weather.py"'
+
+[[CustomModule]]
+name = "nvk-vpn"
+icon = "\U000F0156"
+icons = { "^connected$" = "\U000F012C", "^connecting$" = "\U000F0450" }
+listen_cmd = 'exec bash "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/nvk-vpn.sh" watch'
+command = 'exec bash "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/nvk-vpn.sh" button'
+on_right_click = 'exec bash "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/nvk-vpn.sh" menu'
