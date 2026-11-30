@@ -101,6 +101,7 @@ dbus-broker	37-3	core	dependency
 dbus-broker-units	37-3	core	dependency
 dbus-units	37-3	core	dependency
 dconf	51.0-1	extra	dependency
+dcraw	9.28.0-5	extra	explicit
 debugedit	5.4-1	core	dependency
 default-cursors	3-1	extra	dependency
 desktop-file-utils	0.29-1	extra	dependency
@@ -110,7 +111,6 @@ discord	1:1.0.171-2	extra	explicit
 dnsmasq	2.93-1	extra	explicit
 docker	1:29.10.1-1	extra	explicit
 docker-compose	5.8.1-1	extra	explicit
-dolphin	26.08.3-1	extra	explicit
 dos2unix	7.5.7-1	extra	dependency
 double-conversion	3.4.0-1	extra	dependency
 draco	1.5.9-1	extra	dependency
@@ -147,6 +147,7 @@ fcitx5	5.1.24-1	extra	dependency
 fd	10.5.2-1	extra	explicit
 ffmpeg	2:9.1-2	extra	dependency
 ffmpeg4.4	4.4.8-5	extra	dependency
+ffmpegthumbnailer	2.3.1-1	extra	explicit
 fftw	3.3.11-1	extra	dependency
 file	5.48-1	core	dependency
 filesystem	2025.10.12-1	core	dependency
@@ -230,6 +231,7 @@ gsettings-system-schemas	51.0-1	extra	dependency
 gsm	1.0.24-1	extra	dependency
 gspell	1.14.6-1	extra	dependency
 gssdp	1.6.6-1	extra	dependency
+gst-libav	1.28.9-3	extra	explicit
 gst-plugin-pipewire	1:1.6.12-1	extra	explicit
 gst-plugins-bad-libs	1.28.9-3	extra	dependency
 gst-plugins-base	1.28.9-3	extra	dependency
@@ -246,10 +248,13 @@ gtk4	1:4.24.2-1	extra	dependency
 gtkmm3	3.24.11-1	extra	dependency
 gtksourceview3	1:3.24.11+r30+gd880929f-1	extra	dependency
 gtksourceview4	4.8.4-2	extra	dependency
+gtksourceview5	5.22.0-1	extra	explicit
 guile	3.0.11-1	core	dependency
 gumbo-parser	0.14.1-1	extra	dependency
 gupnp	1:1.6.10-1	extra	dependency
 gupnp-igd	1.6.0-2	extra	dependency
+gvfs	1.62.0-3	extra	explicit
+gvfs-smb	1.62.0-3	extra	explicit
 gzip	1.15-1	core	dependency
 harfbuzz	15.2.0-1	extra	dependency
 harfbuzz-icu	15.2.0-1	extra	dependency
@@ -498,6 +503,8 @@ libcap	2.78-1	core	dependency
 libcap-ng	0.9.6-1	core	dependency
 libcbor	0.14.0-1	extra	dependency
 libcddb	1.3.2-9	extra	dependency
+libcdio	2.4.0-1	extra	dependency
+libcdio-paranoia	10.2+2.0.2-3	extra	dependency
 libcdr	0.1.9-1	extra	dependency
 libcgif	0.5.4-1	extra	dependency
 libcloudproviders	0.4.2-1	extra	dependency

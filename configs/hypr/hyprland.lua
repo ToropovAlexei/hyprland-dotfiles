@@ -27,7 +27,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal = "kitty"
-local fileManager = "dolphin"
+local fileManager = [[xdg-open "$HOME"]]
 local menu = [[bash "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launcher.sh"]]
 
 -------------------

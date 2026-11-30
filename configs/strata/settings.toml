@@ -1,0 +1,6 @@
+mode = "theme"
+theme = "tokyo-night"
+interface_font = "Inter"
+browser_density = "airy"
+corner_roundness = 40
+element_glow = false

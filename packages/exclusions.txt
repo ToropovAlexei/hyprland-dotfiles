@@ -1,6 +1,9 @@
 # Replaced by the Rofi package from extra.
 rofi-lbonn-wayland-git
 
+# Replaced by Strata.
+dolphin
+
 # Tools installed with the old Quickshell configuration.
 entr
 ttf-material-symbols-variable-git

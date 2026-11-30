@@ -1,8 +1,10 @@
 [Default Applications]
 application/x-ms-dos-executable=ru.linux_gaming.PortProton.desktop;
 application/x-msi=ru.linux_gaming.PortProton.desktop;
+inode/directory=io.github.lgse.Strata.desktop;
 text/html=google-chrome.desktop;
 video/mp4=vlc.desktop;
 x-scheme-handler/about=google-chrome.desktop;
 x-scheme-handler/http=google-chrome.desktop;
 x-scheme-handler/https=google-chrome.desktop;
+x-scheme-handler/trash=io.github.lgse.Strata.desktop;
